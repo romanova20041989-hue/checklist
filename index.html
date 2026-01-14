@@ -1,0 +1,700 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>5 Скрытых Дефицитов | Чек-лист Нутрициолога</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        /* Ensure fonts load with fallbacks immediately */
+        @font-face {
+            font-family: 'Playfair Display';
+            font-display: swap;
+        }
+        @font-face {
+            font-family: 'Manrope';
+            font-display: swap;
+        }
+    </style>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary: #1a5f4f;
+            --primary-light: #2d8b73;
+            --accent: #e8956b;
+            --accent-light: #f4b594;
+            --cream: #faf7f2;
+            --warm-white: #fefdfb;
+            --text-dark: #2c3e3a;
+            --text-medium: #5a6c68;
+            --border: #d4cec3;
+            --shadow: rgba(26, 95, 79, 0.08);
+        }
+
+        body {
+            font-family: 'Manrope', sans-serif;
+            background: linear-gradient(135deg, #faf7f2 0%, #f5efe5 100%);
+            color: var(--text-dark);
+            line-height: 1.7;
+            overflow-x: hidden;
+        }
+
+        .decorative-bg {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 0;
+            pointer-events: none;
+            overflow: hidden;
+        }
+
+        .circle {
+            position: absolute;
+            border-radius: 50%;
+            opacity: 0.05;
+        }
+
+        .circle-1 {
+            width: 600px;
+            height: 600px;
+            background: var(--primary);
+            top: -200px;
+            right: -150px;
+        }
+
+        .circle-2 {
+            width: 400px;
+            height: 400px;
+            background: var(--accent);
+            bottom: -100px;
+            left: -100px;
+        }
+
+        .circle-3 {
+            width: 300px;
+            height: 300px;
+            background: var(--primary-light);
+            top: 40%;
+            left: -50px;
+        }
+
+        .container {
+            position: relative;
+            z-index: 1;
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 60px 30px;
+        }
+
+        header {
+            text-align: center;
+            margin-bottom: 80px;
+            animation: fadeInDown 1s ease-out;
+        }
+
+        .main-title {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(2.5rem, 5vw, 4rem);
+            font-weight: 900;
+            color: var(--primary);
+            line-height: 1.2;
+            margin-bottom: 20px;
+            letter-spacing: -0.02em;
+        }
+
+        .subtitle {
+            font-size: clamp(1.1rem, 2vw, 1.4rem);
+            color: var(--accent);
+            font-weight: 600;
+            margin-bottom: 40px;
+            letter-spacing: 0.01em;
+        }
+
+        .intro {
+            background: var(--warm-white);
+            padding: 40px 50px;
+            border-radius: 24px;
+            box-shadow: 0 10px 40px var(--shadow);
+            border: 1px solid var(--border);
+            max-width: 900px;
+            margin: 0 auto;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .intro::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 5px;
+            height: 100%;
+            background: linear-gradient(180deg, var(--primary) 0%, var(--accent) 100%);
+        }
+
+        .intro p {
+            font-size: 1.1rem;
+            color: var(--text-medium);
+            margin-bottom: 20px;
+            line-height: 1.8;
+        }
+
+        .intro p:last-child {
+            margin-bottom: 0;
+            font-weight: 600;
+            color: var(--text-dark);
+        }
+
+        .deficiency-card {
+            background: var(--warm-white);
+            border-radius: 28px;
+            padding: 50px;
+            margin-bottom: 40px;
+            box-shadow: 0 8px 30px var(--shadow);
+            border: 1px solid var(--border);
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            animation: fadeInUp 0.8s ease-out backwards;
+        }
+
+        .deficiency-card:nth-child(1) { animation-delay: 0.1s; }
+        .deficiency-card:nth-child(2) { animation-delay: 0.2s; }
+        .deficiency-card:nth-child(3) { animation-delay: 0.3s; }
+        .deficiency-card:nth-child(4) { animation-delay: 0.4s; }
+        .deficiency-card:nth-child(5) { animation-delay: 0.5s; }
+
+        .deficiency-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 20px 50px rgba(26, 95, 79, 0.15);
+        }
+
+        .card-header {
+            display: flex;
+            align-items: center;
+            margin-bottom: 30px;
+            gap: 20px;
+        }
+
+        .number-badge {
+            width: 70px;
+            height: 70px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-light) 100%);
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2rem;
+            font-weight: 700;
+            font-family: 'Playfair Display', serif;
+            flex-shrink: 0;
+            box-shadow: 0 5px 20px rgba(26, 95, 79, 0.3);
+        }
+
+        .card-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 2rem;
+            font-weight: 700;
+            color: var(--primary);
+            line-height: 1.3;
+        }
+
+        .card-description {
+            font-size: 1.1rem;
+            color: var(--text-medium);
+            margin-bottom: 30px;
+            line-height: 1.7;
+        }
+
+        .section-title {
+            font-size: 1.3rem;
+            font-weight: 700;
+            color: var(--primary);
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .section-title::before {
+            content: '';
+            width: 6px;
+            height: 6px;
+            background: var(--accent);
+            border-radius: 50%;
+            display: inline-block;
+        }
+
+        .signs-list {
+            list-style: none;
+            margin-bottom: 35px;
+        }
+
+        .signs-list li {
+            padding: 15px 20px;
+            margin-bottom: 12px;
+            background: var(--cream);
+            border-radius: 14px;
+            position: relative;
+            padding-left: 55px;
+            font-size: 1.05rem;
+            color: var(--text-dark);
+            transition: all 0.3s ease;
+        }
+
+        .signs-list li:hover {
+            background: #f0e9dd;
+            transform: translateX(5px);
+        }
+
+        .signs-list li::before {
+            content: '✓';
+            position: absolute;
+            left: 20px;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 24px;
+            height: 24px;
+            background: var(--accent);
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            font-size: 0.9rem;
+        }
+
+        .action-list {
+            list-style: none;
+        }
+
+        .action-list li {
+            padding: 18px 25px;
+            margin-bottom: 15px;
+            background: linear-gradient(135deg, #f0f9f6 0%, #e8f5f0 100%);
+            border-radius: 16px;
+            border-left: 4px solid var(--primary-light);
+            font-size: 1.05rem;
+            color: var(--text-dark);
+            line-height: 1.7;
+            transition: all 0.3s ease;
+        }
+
+        .action-list li:hover {
+            transform: translateX(8px);
+            border-left-width: 6px;
+        }
+
+        .action-list li strong {
+            color: var(--primary);
+            font-weight: 700;
+        }
+
+        .next-steps {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-light) 100%);
+            color: white;
+            padding: 60px 50px;
+            border-radius: 28px;
+            margin-top: 80px;
+            text-align: center;
+            box-shadow: 0 15px 50px rgba(26, 95, 79, 0.25);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .next-steps::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(255,255,255,0.1) 0%, transparent 70%);
+            animation: pulse 8s ease-in-out infinite;
+        }
+
+        .next-steps h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.5rem;
+            margin-bottom: 25px;
+            position: relative;
+        }
+
+        .next-steps p {
+            font-size: 1.2rem;
+            margin-bottom: 20px;
+            opacity: 0.95;
+            line-height: 1.8;
+            position: relative;
+        }
+
+        .steps-table {
+            background: var(--warm-white);
+            border-radius: 20px;
+            padding: 40px;
+            margin: 50px 0;
+            box-shadow: 0 10px 40px var(--shadow);
+        }
+
+        .step-row {
+            display: grid;
+            grid-template-columns: 120px 1fr;
+            gap: 30px;
+            padding: 30px;
+            margin-bottom: 20px;
+            background: var(--cream);
+            border-radius: 16px;
+            align-items: start;
+            transition: all 0.3s ease;
+        }
+
+        .step-row:hover {
+            background: #f0e9dd;
+            transform: scale(1.02);
+        }
+
+        .step-row:last-child {
+            margin-bottom: 0;
+        }
+
+        .step-label {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--primary);
+            text-align: center;
+            padding: 15px;
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 3px 10px var(--shadow);
+        }
+
+        .step-content {
+            font-size: 1.05rem;
+            color: var(--text-dark);
+            line-height: 1.8;
+        }
+
+        .step-content strong {
+            display: block;
+            font-size: 1.2rem;
+            color: var(--primary);
+            margin-bottom: 10px;
+        }
+
+        .cta-box {
+            background: var(--accent);
+            color: white;
+            padding: 35px 45px;
+            border-radius: 20px;
+            margin: 40px 0;
+            position: relative;
+            box-shadow: 0 8px 25px rgba(232, 149, 107, 0.3);
+        }
+
+        .cta-box p {
+            font-size: 1.15rem;
+            margin-bottom: 15px;
+            line-height: 1.7;
+        }
+
+        .cta-box p:last-child {
+            margin-bottom: 0;
+            font-weight: 700;
+            font-size: 1.25rem;
+        }
+
+        footer {
+            text-align: center;
+            margin-top: 60px;
+            padding: 40px 0;
+            border-top: 2px solid var(--border);
+        }
+
+        footer p {
+            font-size: 1.1rem;
+            color: var(--text-medium);
+            font-style: italic;
+        }
+
+        @keyframes fadeInDown {
+            from {
+                opacity: 0;
+                transform: translateY(-30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes pulse {
+            0%, 100% {
+                transform: scale(1) rotate(0deg);
+            }
+            50% {
+                transform: scale(1.1) rotate(180deg);
+            }
+        }
+
+        @media (max-width: 768px) {
+            .container {
+                padding: 30px 20px;
+            }
+
+            .deficiency-card {
+                padding: 30px 25px;
+            }
+
+            .card-header {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+
+            .number-badge {
+                width: 60px;
+                height: 60px;
+                font-size: 1.7rem;
+            }
+
+            .card-title {
+                font-size: 1.6rem;
+            }
+
+            .intro {
+                padding: 30px 25px;
+            }
+
+            .next-steps {
+                padding: 40px 30px;
+            }
+
+            .steps-table {
+                padding: 25px 20px;
+            }
+
+            .step-row {
+                grid-template-columns: 1fr;
+                gap: 15px;
+            }
+
+            .step-label {
+                text-align: left;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="decorative-bg">
+        <div class="circle circle-1"></div>
+        <div class="circle circle-2"></div>
+        <div class="circle circle-3"></div>
+    </div>
+
+    <div class="container">
+        <header>
+            <h1 class="main-title">5 СКРЫТЫХ ДЕФИЦИТОВ,<br>КОТОРЫЕ КРАДУТ ВАШУ ЭНЕРГИЮ</h1>
+            <p class="subtitle">И как их распознать до того, как появятся серьёзные симптомы</p>
+        </header>
+
+        <div class="intro">
+            <p>Большинство людей живут с хронической усталостью, проблемами кожи, выпадением волос и не понимают истинной причины. Врачи говорят "всё в норме", но тело явно сигнализирует: что-то не так.</p>
+            <p>Проблема в том, что стандартные анализы показывают "пограничные значения" — когда дефицит уже есть, но до болезни ещё не дошло. Именно на этом этапе можно всё исправить быстро и без последствий.</p>
+            <p>В этом чек-листе — 5 самых распространённых дефицитов, которые я вижу у 90% своих клиентов, и чёткие признаки, на которые стоит обратить внимание уже сейчас.</p>
+        </div>
+
+        <section style="margin-top: 80px;">
+            <div class="deficiency-card">
+                <div class="card-header">
+                    <div class="number-badge">1</div>
+                    <h2 class="card-title">Дефицит железа (ферритин)</h2>
+                </div>
+                <p class="card-description">Самая распространённая проблема у женщин. Даже если гемоглобин в норме, низкий ферритин уже крадёт энергию, портит волосы и кожу.</p>
+                
+                <h3 class="section-title">Признаки:</h3>
+                <ul class="signs-list">
+                    <li>Постоянная усталость, даже после сна</li>
+                    <li>Сильное выпадение волос (больше 100 в день)</li>
+                    <li>Бледность кожи, синяки под глазами</li>
+                    <li>Ломкие ногти, заеды в уголках губ</li>
+                    <li>Одышка при небольшой нагрузке</li>
+                    <li>Тяга к льду или необычным запахам (мел, земля)</li>
+                </ul>
+
+                <h3 class="section-title">Что делать:</h3>
+                <ul class="action-list">
+                    <li>Сдать анализ на <strong>ферритин и общий белок</strong> (не только гемоглобин!)</li>
+                    <li><strong>Норма для хорошего самочувствия:</strong> от 50 нг/мл, общий белок от 75 г/л</li>
+                    <li>Добавить в рацион красное мясо, печень, гречку при дефиците</li>
+                    <li>Принимать железо только с врачом/нутрициологом (переизбыток опасен!)</li>
+                </ul>
+            </div>
+
+            <div class="deficiency-card">
+                <div class="card-header">
+                    <div class="number-badge">2</div>
+                    <h2 class="card-title">Дефицит витамина D</h2>
+                </div>
+                <p class="card-description">У 80% населения России — дефицит витамина D. Он влияет на иммунитет, настроение, кости, гормоны и даже вес.</p>
+                
+                <h3 class="section-title">Признаки:</h3>
+                <ul class="signs-list">
+                    <li>Частые простуды (более 3-4 раз в год)</li>
+                    <li>Подавленное настроение, особенно осенью/зимой</li>
+                    <li>Боли в костях, суставах, мышечная слабость</li>
+                    <li>Проблемы с засыпанием, беспокойный сон</li>
+                    <li>Набор веса без изменения питания</li>
+                </ul>
+
+                <h3 class="section-title">Что делать:</h3>
+                <ul class="action-list">
+                    <li>Сдать анализ на <strong>25-ОН витамин D</strong></li>
+                    <li><strong>Оптимальный уровень:</strong> 50-80 нг/мл</li>
+                    <li>Принимать витамин D курсами (дозировку подбирать индивидуально)</li>
+                    <li>Гулять на солнце минимум 20-30 минут в день (с открытыми руками)</li>
+                </ul>
+            </div>
+
+            <div class="deficiency-card">
+                <div class="card-header">
+                    <div class="number-badge">3</div>
+                    <h2 class="card-title">Дефицит магния</h2>
+                </div>
+                <p class="card-description">Магний участвует в более чем 400 биохимических реакциях. Его дефицит провоцирует стресс, бессонницу, судороги и сердечно-сосудистые проблемы.</p>
+                
+                <h3 class="section-title">Признаки:</h3>
+                <ul class="signs-list">
+                    <li>Судороги в ногах (особенно ночью)</li>
+                    <li>Подёргивание века или мышц</li>
+                    <li>Тревожность, раздражительность, панические атаки</li>
+                    <li>Бессонница, поверхностный сон</li>
+                    <li>Головные боли, мигрени</li>
+                    <li>Шоколадная зависимость (организм требует магний!)</li>
+                </ul>
+
+                <h3 class="section-title">Что делать:</h3>
+                <ul class="action-list">
+                    <li>Включить в рацион: орехи (промыть предварительно), семечки, зелёные листовые овощи, бананы</li>
+                    <li>Принимать магний перед сном (лучше усваивается в форме <strong>цитрат, глицинат, таурат, малат</strong> — утром)</li>
+                    <li>Добавить солевые магниевые ванны 1-2 раза в неделю</li>
+                    <li>Снизить потребление кофе (вымывает магний из организма)</li>
+                </ul>
+            </div>
+
+            <div class="deficiency-card">
+                <div class="card-header">
+                    <div class="number-badge">4</div>
+                    <h2 class="card-title">Дефицит витамина B12</h2>
+                </div>
+                <p class="card-description">Критически важен для нервной системы, производства энергии и кроветворения. Особенно в зоне риска — вегетарианцы, веганы и люди с проблемами ЖКТ.</p>
+                
+                <h3 class="section-title">Признаки:</h3>
+                <ul class="signs-list">
+                    <li>Хроническая усталость, "ватность" в теле</li>
+                    <li>Туман в голове, забывчивость, сложности с концентрацией</li>
+                    <li>Покалывание в руках и ногах, онемение</li>
+                    <li>Депрессия, апатия, перепады настроения</li>
+                    <li>Бледность, жёлтый оттенок кожи</li>
+                    <li>Язык ярко-красного цвета, жжение языка</li>
+                </ul>
+
+                <h3 class="section-title">Что делать:</h3>
+                <ul class="action-list">
+                    <li>Сдать анализ на <strong>витамин B12 и гомоцистеин</strong></li>
+                    <li><strong>Норма:</strong> от 400 пг/мл и выше, гомоцистеин 5-7 мкмоль/л</li>
+                    <li>Добавить в рацион: мясо, рыбу, яйца</li>
+                    <li>При дефиците — принимать добавки (<strong>метилкобаламин, гидроксикобаламин</strong> усваивается у всех)</li>
+                    <li>Проверить здоровье ЖКТ (при проблемах B12 не усваивается)</li>
+                </ul>
+            </div>
+
+            <div class="deficiency-card">
+                <div class="card-header">
+                    <div class="number-badge">5</div>
+                    <h2 class="card-title">Дефицит йода</h2>
+                </div>
+                <p class="card-description">Йод необходим для работы щитовидной железы, которая управляет обменом веществ, энергией и гормональным балансом. Дефицит йода — одна из главных причин гипотиреоза.</p>
+                
+                <h3 class="section-title">Признаки:</h3>
+                <ul class="signs-list">
+                    <li>Постоянная усталость, вялость, сонливость</li>
+                    <li>Набор веса без причины, отёки</li>
+                    <li>Сухость кожи, выпадение волос, ломкость ногтей</li>
+                    <li>Зябкость, постоянно холодные руки и ноги</li>
+                    <li>Проблемы с памятью, заторможенность</li>
+                    <li>Нарушения менструального цикла</li>
+                </ul>
+
+                <h3 class="section-title">Что делать:</h3>
+                <ul class="action-list">
+                    <li>Сдать анализы: <strong>ТТГ, Т4 свободный, Т3 свободный, антитела к ТПО, антитела к ТГ</strong></li>
+                    <li>Включить в рацион: морскую рыбу, морепродукты, морскую капусту</li>
+                    <li>Использовать йодированную соль (хранить в закрытой таре)</li>
+                    <li><strong>НЕ принимать йод</strong> без консультации врача при наличии узлов или антител!</li>
+                </ul>
+            </div>
+        </section>
+
+        <div class="next-steps">
+            <h2>Что делать дальше?</h2>
+            <p>Если вы узнали себя хотя бы в 3-4 признаках из этого списка — это сигнал, что организму нужна поддержка.</p>
+            <p>Не ждите, пока "само пройдёт". Дефициты не исчезают сами — они только накапливаются и превращаются в хронические заболевания.</p>
+            
+            <div class="steps-table">
+                <div class="step-row">
+                    <div class="step-label">ШАГ 1</div>
+                    <div class="step-content">
+                        <strong>Сдайте базовые анализы:</strong>
+                        Ферритин, витамин D, витамин B12, гомоцистеин, ТТГ<br>
+                        (Магний в крови не информативен, поэтому его просто лучше добавлять в рацион всегда)
+                    </div>
+                </div>
+                <div class="step-row">
+                    <div class="step-label">ШАГ 2</div>
+                    <div class="step-content">
+                        <strong>Проанализируйте результаты</strong>
+                        Не полагайтесь только на "норму в бланке". Пограничные значения уже могут давать симптомы. Обратитесь к специалисту.
+                    </div>
+                </div>
+                <div class="step-row">
+                    <div class="step-label">ШАГ 3</div>
+                    <div class="step-content">
+                        <strong>Составьте персональную схему коррекции</strong>
+                        Подберите качественные БАДы, скорректируйте питание, уберите то, что мешает усвоению (кофе, стресс, недосып).
+                    </div>
+                </div>
+            </div>
+
+            <div class="cta-box">
+                <p>💡 Хотите глубже разобраться в своём здоровье?</p>
+                <p>Я помогаю выявить скрытые дефициты, составить персональную схему восстановления и подобрать качественные БАДы под ваши задачи.</p>
+                <p>Записывайтесь на консультацию — вместе мы вернём вам энергию, красоту и уверенность в своём теле! 💙</p>
+            </div>
+        </div>
+
+        <footer>
+            <p>Этот чек-лист создан на основе многолетней практики работы с клиентами.<br>Берегите своё здоровье — оно ваш главный актив! ✨</p>
+        </footer>
+    </div>
+</body>
+</html>
